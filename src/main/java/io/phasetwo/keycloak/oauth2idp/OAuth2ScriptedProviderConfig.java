@@ -10,6 +10,7 @@ public class OAuth2ScriptedProviderConfig extends OAuth2IdentityProviderConfig {
 
   private static final String IDENTITY_SCRIPT = "identityScript";
   public static final String TOKEN_URL = "tokenUrl";
+  public static final String LOGOUT_URL = "logoutUrl";
   public static final String AUTHORIZATION_URL = "authorizationUrl";
 
   public OAuth2ScriptedProviderConfig(IdentityProviderModel model) {
@@ -24,6 +25,14 @@ public class OAuth2ScriptedProviderConfig extends OAuth2IdentityProviderConfig {
 
   public void setIdentityScript(String script) {
     getConfig().put(IDENTITY_SCRIPT, script);
+  }
+
+  public String getLogoutUrl() {
+    return getConfig().get(LOGOUT_URL);
+  }
+
+  public void setLogoutUrl(String logoutUrl) {
+    getConfig().put(LOGOUT_URL, logoutUrl);
   }
 
   public void setTokenUrl(String tokenUrl) {
@@ -46,6 +55,12 @@ public class OAuth2ScriptedProviderConfig extends OAuth2IdentityProviderConfig {
         .name(TOKEN_URL)
         .label("Token URL")
         .required(true)
+        .type(ProviderConfigProperty.STRING_TYPE)
+        .add()
+        .property()
+        .name(LOGOUT_URL)
+        .label("Logout URL")
+        .required(false)
         .type(ProviderConfigProperty.STRING_TYPE)
         .add()
         .property()
