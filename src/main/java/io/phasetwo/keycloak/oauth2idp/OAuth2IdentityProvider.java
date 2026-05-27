@@ -85,7 +85,6 @@ public class OAuth2IdentityProvider
     user.setLastName(getJsonProperty(profile, "lastName"));
     user.setFirstName(getJsonProperty(profile, "firstName"));
     user.setEmail(getJsonProperty(profile, "email"));
-    user.setIdp(this);
 
     var mappingContext = profile.get("mappingContext");
     if (mappingContext != null) {
